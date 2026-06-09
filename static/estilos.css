@@ -1,0 +1,159 @@
+/* CONFIGURACIÓN GENERAL */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #1a365d;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2, h3, h4 {
+    color: #2c5282;
+}
+
+/* CONTENEDORES PRINCIPALES (TARJETAS) */
+.contenedor-formulario, .tarjeta-queja {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+/* FORMULARIOS Y ENTRADAS DE TEXTO */
+label {
+    font-weight: 600;
+    color: #4a5568;
+    display: block;
+    margin-bottom: 8px;
+}
+
+select, textarea, input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+select:focus, textarea:focus, input:focus {
+    outline: none;
+    border-color: #4299e1;
+}
+
+/* BOTONES */
+button {
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2b6cb0;
+}
+
+/* SECCIÓN DE COMENTARIOS (ESTILO RED SOCIAL) */
+.seccion-comentarios {
+    margin-top: 15px;
+    background-color: #f7fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #cbd5e0;
+}
+
+.lista-comentarios {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.lista-comentarios li {
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.form-comentario {
+    display: flex;
+    gap: 10px;
+}
+
+.form-comentario input {
+    flex: 1;
+}
+
+.form-comentario button {
+    width: auto;
+    padding: 10px 15px;
+}
+
+/* ETIQUETAS DE ESTADO */
+.estado-pendiente {
+    background-color: #feebc8;
+    color: #c05621;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.estado-hecho {
+    background-color: #c6f6d5;
+    color: #22543d;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ENLACES Y BOTONES DE ADMINISTRACIÓN */
+.link-admin {
+    color: #4a5568;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+.link-admin:hover {
+    text-decoration: underline;
+}
+
+.btn-estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 5px;
+    margin-top: 5px;
+}
+
+.btn-pendiente { background-color: #edf2f7; color: #4a5568; }
+.btn-hecho { background-color: #c6f6d5; color: #22543d; }
+.btn-logout { color: #e53e3e; font-weight: bold; text-decoration: none; }

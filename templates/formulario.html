@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzón Escolar Anónimo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <h1>🚨 Buzón de Quejas y Sugerencias Anónimo</h1>
+    
+    <div class="contenedor-formulario">
+        <form method="POST" action="/">
+            <h3>¿Quieres reportar algo nuevo?</h3>
+            
+            <label for="categoria">Tipo de reporte:</label>
+            <select id="categoria" name="categoria">
+                <option value="Sugerencia General">Sugerencia General</option>
+                <option value="Infraestructura/Instalaciones">Infraestructura / Instalaciones</option>
+                <option value="Reporte de Acoso/Bullying">Reporte de Acoso / Bullying</option>
+                <option value="Otro">Otro asunto</option>
+            </select>
+            <br><br>
+
+            <label for="queja">Detalles del reporte:</label>
+            <textarea id="queja" name="queja" rows="4" placeholder="Escribe tu reporte de forma completamente anónima aquí..." required></textarea>
+            <br><br>
+            
+            <button type="submit">Publicar Queja Anónima</button>
+        </form>
+    </div>
+
+    <div style="width: 100%; max-width: 600px;">
+        <h2>📋 Muro de Reportes de la Comunidad</h2>
+        
+        {% for reporte in reportes %}
+            <div class="tarjeta-queja">
+                <p style="font-size: 14px; color: #718096; margin: 0 0 5px 0;">🎯 {{ reporte.categoria }}</p>
+                <p style="font-size: 17px; margin: 0 0 15px 0; font-weight: 500;">{{ reporte.texto }}</p>
+                
+                <p>Estatus: 
+                    {% if reporte.estado == 'Hecho' %}
+                        <span class="estado-hecho">Resolvido 👍</span>
+                    {% else %}
+                        <span class="estado-pendiente">Pendiente ⏳</span>
+                    {% endif %}
+                </p>
+                
+                <div class="seccion-comentarios">
+                    <h4>💬 Comentarios de los alumnos:</h4>
+                    <ul class="lista-comentarios">
+                        {% for com in reporte.comentarios %}
+                            <li>{{ com.texto_comentario }}</li>
+                        {% else %}
+                            <li style="color: #a0aec0; background: none; border: none; box-shadow: none; padding: 0;">No hay opiniones en esta queja todavía.</li>
+                        {% endfor %}
+                    </ul>
+                    
+                    <form method="POST" action="/" class="form-comentario">
+                        <input type="hidden" name="reporte_id" value="{{ reporte.id }}">
+                        <input type="text" name="comentario" placeholder="Escribe un comentario público..." required>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="tarjeta-queja" style="text-align: center;">
+                <p>No hay publicaciones todavía. ¡Sé el primero en reportar! 👍</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="/login" class="link-admin">🔑 Acceso para Dirección</a>
+
+</body>
+</html>

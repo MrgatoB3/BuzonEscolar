@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Dirección</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <h1>🔐 Acceso Privado para la Dirección</h1>
+    
+    <div class="contenedor-formulario">
+        <h3>Identificación de Administrador</h3>
+        
+        {% if error %}
+            <p style="color: #e53e3e; background-color: #fed7d7; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 14px; text-align: center;">
+                ❌ {{ error }}
+            </p>
+        {% endif %}
+
+        <form method="POST" action="/login">
+            <label for="usuario">Usuario del Director:</label>
+            <input type="text" id="usuario" name="usuario" placeholder="Ej: director" required>
+            <br><br>
+
+            <label for="contrasena">Contraseña Segura:</label>
+            <input type="password" id="contrasena" name="contrasena" placeholder="•••••" required>
+            <br><br>
+
+            <button type="submit">Entrar al Panel de Control</button>
+        </form>
+    </div>
+    
+    <a href="/" class="link-admin">⬅ Volver al Buzón Público</a>
+
+</body>
+</html>

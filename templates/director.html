@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <h1>⚙️ Panel de Administración Escolar</h1>
+    
+    <div style="width: 100%; max-width: 600px; text-align: center; margin-bottom: 20px;">
+        <p style="font-size: 16px; color: #4a5568;">
+            Bienvenido, <strong>Director</strong>. Desde aquí puede revisar las quejas de los alumnos y cambiar el estatus de solución.
+        </p>
+        <a href="/logout" class="btn-logout">❌ Cerrar Sesión Segura</a>
+    </div>
+    
+    <div style="width: 100%; max-width: 600px;">
+        <h2>📋 Control y Seguimiento de Reportes</h2>
+        
+        {% for reporte in reportes %}
+            <div class="tarjeta-queja">
+                <p style="font-size: 13px; color: #718096; margin: 0 0 5px 0;">🎯 {{ reporte.categoria }}</p>
+                <p style="font-size: 16px; margin: 0 0 15px 0; font-weight: 500; color: #1a202c;">{{ reporte.texto }}</p>
+                
+                <p style="margin-bottom: 15px;">
+                    Estado actual: 
+                    {% if reporte.estado == 'Hecho' %}
+                        <span class="estado-hecho">Hecho 👍</span>
+                    {% else %}
+                        <span class="estado-pendiente">Pendiente ⏳</span>
+                    {% endif %}
+                </p>
+                
+                <div style="margin-bottom: 15px; border-top: 1px solid #edf2f7; padding-top: 10px;">
+                    <span style="font-size: 13px; font-weight: bold; color: #718096; display: block; margin-bottom: 5px;">Cambiar estatus a:</span>
+                    <a href="/cambiar_estado/{{ reporte.id }}/Pendiente" class="btn-estado btn-pendiente">⏳ Pendiente</a>
+                    <a href="/cambiar_estado/{{ reporte.id }}/Hecho" class="btn-estado btn-hecho">✅ Hecho</a>
+                </div>
+                
+                <div class="seccion-comentarios" style="border-left-color: #4299e1;">
+                    <h4 style="margin-top: 0;">💬 Opiniones de los alumnos en este reporte:</h4>
+                    <ul class="lista-comentarios">
+                        {% for com in reporte.comentarios %}
+                            <li style="background-color: #edf2f7;">{{ com.texto_comentario }}</li>
+                        {% else %}
+                            <li style="color: #a0aec0; background: none; border: none; box-shadow: none; padding: 0;">Los alumnos aún no han comentado este reporte.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% else %}
+            <div class="tarjeta-queja" style="text-align: center;">
+                <p>No se han recibido quejas ni sugerencias en el sistema todavía. 👍</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/" class="link-admin">🏠 Ir al Inicio del Buzón</a>
+
+</body>
+</html>
